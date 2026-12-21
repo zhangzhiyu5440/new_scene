@@ -1,0 +1,452 @@
+{
+  "device": "RTX 5060",
+  "scope": "Warm replay of one MuJoCo RGB-D capture from disk. Includes RGB-D read, YOLOE, geometry, candidate generation and result handoff. Excludes camera acquisition and robot motion.",
+  "deployment_changed": false,
+  "filter_validation": "The same-resolution original and CUDA geometry variants matched accepted pixels and selected mask on this frame. Native filtering changes GraspGen-X input sampling. At 640 a different simulated parcel was ranked first.",
+  "comparison": [
+    {
+      "label": "原始链路",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 25,
+      "warmups": 5,
+      "source": "rgbd-end-to-end-acceleration-1280.json",
+      "wall_ms": {
+        "p50": 514.5991800818592,
+        "p95": 523.112952359952
+      },
+      "model_ms": {
+        "p50": 66.57122902106494,
+        "p95": 66.94138806778938
+      },
+      "segmentation_ipc_ms": {
+        "p50": 66.62123498972505,
+        "p95": 70.79365057870746
+      },
+      "segmentation_inference_ms": {
+        "p50": 18.077937071211636,
+        "p95": 18.18554922938347
+      },
+      "observation_ms": {
+        "p50": 358.6913179606199,
+        "p95": 362.59569115936756
+      },
+      "geometry_ms": {
+        "p50": 307.29260900989175,
+        "p95": 311.1381908878684
+      },
+      "knn_filter_ms": {
+        "p50": 57.6277090003714,
+        "p95": 58.45474142115563
+      }
+    },
+    {
+      "label": "CPU 几何优化",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 25,
+      "warmups": 5,
+      "source": "rgbd-end-to-end-acceleration-1280.json",
+      "wall_ms": {
+        "p50": 242.34409106429666,
+        "p95": 248.04875126574188
+      },
+      "model_ms": {
+        "p50": 67.18699401244521,
+        "p95": 69.40122519154102
+      },
+      "segmentation_ipc_ms": {
+        "p50": 63.568625948391855,
+        "p95": 66.64664421696216
+      },
+      "segmentation_inference_ms": {
+        "p50": 18.086149939335883,
+        "p95": 18.17246018908918
+      },
+      "observation_ms": {
+        "p50": 118.70737094432116,
+        "p95": 123.03394752088933
+      },
+      "geometry_ms": {
+        "p50": 70.95793704502285,
+        "p95": 73.2343228533864
+      },
+      "knn_filter_ms": {
+        "p50": 25.818891008384526,
+        "p95": 26.983972010202706
+      }
+    },
+    {
+      "label": "CPU 几何 + GraspGen-X",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 25,
+      "warmups": 5,
+      "source": "rgbd-end-to-end-acceleration-1280.json",
+      "wall_ms": {
+        "p50": 189.03056101407856,
+        "p95": 198.49835182540116
+      },
+      "model_ms": {
+        "p50": 12.515802984125912,
+        "p95": 12.579383165575564
+      },
+      "segmentation_ipc_ms": {
+        "p50": 64.73798700608313,
+        "p95": 78.69535440113391
+      },
+      "segmentation_inference_ms": {
+        "p50": 18.098997068591416,
+        "p95": 18.153659184463322
+      },
+      "observation_ms": {
+        "p50": 119.88944001495838,
+        "p95": 129.83173003885895
+      },
+      "geometry_ms": {
+        "p50": 71.95961405523121,
+        "p95": 74.91893325932324
+      },
+      "knn_filter_ms": {
+        "p50": 25.661916006356478,
+        "p95": 27.458267798647285
+      }
+    },
+    {
+      "label": "GPU 几何，保留原过滤",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 25,
+      "warmups": 5,
+      "source": "rgbd-end-to-end-acceleration-1280.json",
+      "wall_ms": {
+        "p50": 181.78603891283274,
+        "p95": 195.8967886166647
+      },
+      "model_ms": {
+        "p50": 12.505916063673794,
+        "p95": 12.58882600814104
+      },
+      "segmentation_ipc_ms": {
+        "p50": 62.01713194604963,
+        "p95": 73.86399742681533
+      },
+      "segmentation_inference_ms": {
+        "p50": 17.973386915400624,
+        "p95": 18.067870824597776
+      },
+      "observation_ms": {
+        "p50": 111.18842603173107,
+        "p95": 124.02061279863118
+      },
+      "geometry_ms": {
+        "p50": 3.3890269696712494,
+        "p95": 3.6393861519172788
+      },
+      "knn_filter_ms": {
+        "p50": 26.048569008708,
+        "p95": 27.608879143372178
+      }
+    },
+    {
+      "label": "GPU 几何 + GraspGen-X 自带过滤",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 25,
+      "warmups": 5,
+      "source": "rgbd-end-to-end-acceleration-1280.json",
+      "wall_ms": {
+        "p50": 157.17276895884424,
+        "p95": 171.65670844260603
+      },
+      "model_ms": {
+        "p50": 12.597491964697838,
+        "p95": 12.61913541238755
+      },
+      "segmentation_ipc_ms": {
+        "p50": 61.8612130638212,
+        "p95": 64.9618964176625
+      },
+      "segmentation_inference_ms": {
+        "p50": 17.970410990528762,
+        "p95": 18.027390236966312
+      },
+      "observation_ms": {
+        "p50": 110.7929110294208,
+        "p95": 116.41469639725983
+      },
+      "geometry_ms": {
+        "p50": 3.4087819512933493,
+        "p95": 3.6781154340133067
+      },
+      "knn_filter_ms": {
+        "p50": 0.0253249891102314,
+        "p95": 0.02851039171218872
+      }
+    },
+    {
+      "label": "掩码统计 GPU 化",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 25,
+      "warmups": 5,
+      "source": "rgbd-1280-gpu-mask-reductions.json",
+      "wall_ms": {
+        "p50": 133.8658860186115,
+        "p95": 137.0911008445546
+      },
+      "model_ms": {
+        "p50": 12.535106972791255,
+        "p95": 12.559684016741812
+      },
+      "segmentation_ipc_ms": {
+        "p50": 61.457282048650086,
+        "p95": 63.67706360761076
+      },
+      "segmentation_inference_ms": {
+        "p50": 17.98235299065709,
+        "p95": 18.04805116262287
+      },
+      "observation_ms": {
+        "p50": 91.37972595635802,
+        "p95": 94.17272994760424
+      },
+      "geometry_ms": {
+        "p50": 3.3664259826764464,
+        "p95": 3.5257922019809484
+      },
+      "knn_filter_ms": {
+        "p50": 0.028067035600543022,
+        "p95": 0.03114540595561266
+      }
+    },
+    {
+      "label": "YOLOE 同进程，保留正常文件输出",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 30,
+      "warmups": 5,
+      "source": "rgbd-1280-inline-yolo.json",
+      "wall_ms": {
+        "p50": 95.50775098614395,
+        "p95": 104.42593402694911
+      },
+      "model_ms": {
+        "p50": 12.79849448474124,
+        "p95": 12.829839653568342
+      },
+      "segmentation_ipc_ms": {
+        "p50": 27.332942001521587,
+        "p95": 27.549096941947937
+      },
+      "segmentation_inference_ms": {
+        "p50": 16.326289041899145,
+        "p95": 16.37263434822671
+      },
+      "observation_ms": {
+        "p50": 53.04258648538962,
+        "p95": 53.928095154697075
+      },
+      "geometry_ms": {
+        "p50": 3.3470295020379126,
+        "p95": 3.526312200119719
+      },
+      "knn_filter_ms": {
+        "p50": 0.025874003767967224,
+        "p95": 0.030960270669311285
+      }
+    },
+    {
+      "label": "候选与点云直接返回内存",
+      "imgsz": 1280,
+      "candidates": 512,
+      "parcel": 4,
+      "requests": 30,
+      "warmups": 5,
+      "source": "rgbd-1280-inline-memory.json",
+      "wall_ms": {
+        "p50": 68.82884103106335,
+        "p95": 70.55035561788827
+      },
+      "model_ms": {
+        "p50": 12.808920990210027,
+        "p95": 12.84773264778778
+      },
+      "segmentation_ipc_ms": {
+        "p50": 27.273663028609008,
+        "p95": 27.650338097009808
+      },
+      "segmentation_inference_ms": {
+        "p50": 16.308220976497978,
+        "p95": 16.4758930739481
+      },
+      "observation_ms": {
+        "p50": 54.7817304614,
+        "p95": 56.53352828230709
+      },
+      "geometry_ms": {
+        "p50": 3.215140022803098,
+        "p95": 3.423757536802441
+      },
+      "knn_filter_ms": {
+        "p50": 0.02649403177201748,
+        "p95": 0.030971382511779666
+      }
+    },
+    {
+      "label": "YOLOE 同进程，保留正常文件输出",
+      "imgsz": 640,
+      "candidates": 512,
+      "parcel": 5,
+      "requests": 30,
+      "warmups": 5,
+      "source": "rgbd-640-inline-yolo.json",
+      "wall_ms": {
+        "p50": 74.23932605888695,
+        "p95": 75.9854516305495
+      },
+      "model_ms": {
+        "p50": 12.786477047484368,
+        "p95": 12.821256485767663
+      },
+      "segmentation_ipc_ms": {
+        "p50": 17.652983020525426,
+        "p95": 18.380117049673572
+      },
+      "segmentation_inference_ms": {
+        "p50": 7.093206455465406,
+        "p95": 7.45346822659485
+      },
+      "observation_ms": {
+        "p50": 35.98235349636525,
+        "p95": 37.14246534509584
+      },
+      "geometry_ms": {
+        "p50": 3.3758514910005033,
+        "p95": 3.584730456350371
+      },
+      "knn_filter_ms": {
+        "p50": 0.021871936041861773,
+        "p95": 0.027015275554731485
+      }
+    },
+    {
+      "label": "YOLOE 同进程，保留正常文件输出",
+      "imgsz": 640,
+      "candidates": 150,
+      "parcel": 5,
+      "requests": 30,
+      "warmups": 5,
+      "source": "rgbd-640-inline-yolo.json",
+      "wall_ms": {
+        "p50": 70.48238400602713,
+        "p95": 74.91283190320246
+      },
+      "model_ms": {
+        "p50": 7.038651034235954,
+        "p95": 7.071614422602579
+      },
+      "segmentation_ipc_ms": {
+        "p50": 17.241814988665283,
+        "p95": 17.8291434654966
+      },
+      "segmentation_inference_ms": {
+        "p50": 6.986753083765507,
+        "p95": 7.259915448958054
+      },
+      "observation_ms": {
+        "p50": 35.86910298326984,
+        "p95": 36.88908485346474
+      },
+      "geometry_ms": {
+        "p50": 3.273028996773064,
+        "p95": 3.4514021361246705
+      },
+      "knn_filter_ms": {
+        "p50": 0.02283096546307206,
+        "p95": 0.029190909117460237
+      }
+    },
+    {
+      "label": "候选与点云直接返回内存",
+      "imgsz": 640,
+      "candidates": 512,
+      "parcel": 5,
+      "requests": 30,
+      "warmups": 5,
+      "source": "rgbd-640-inline-memory.json",
+      "wall_ms": {
+        "p50": 50.47011555870995,
+        "p95": 52.0297140639741
+      },
+      "model_ms": {
+        "p50": 12.807435530703515,
+        "p95": 12.829632207285613
+      },
+      "segmentation_ipc_ms": {
+        "p50": 17.13091996498406,
+        "p95": 17.80006799963303
+      },
+      "segmentation_inference_ms": {
+        "p50": 6.943214510101825,
+        "p95": 7.274406217038631
+      },
+      "observation_ms": {
+        "p50": 36.41472302842885,
+        "p95": 37.952938431408256
+      },
+      "geometry_ms": {
+        "p50": 3.233329451177269,
+        "p95": 3.584644664078951
+      },
+      "knn_filter_ms": {
+        "p50": 0.023155997041612864,
+        "p95": 0.030369742307811972
+      }
+    },
+    {
+      "label": "候选与点云直接返回内存",
+      "imgsz": 640,
+      "candidates": 150,
+      "parcel": 5,
+      "requests": 30,
+      "warmups": 5,
+      "source": "rgbd-640-inline-memory.json",
+      "wall_ms": {
+        "p50": 43.27680746791884,
+        "p95": 44.005699740955606
+      },
+      "model_ms": {
+        "p50": 7.041854492854327,
+        "p95": 7.063648686744273
+      },
+      "segmentation_ipc_ms": {
+        "p50": 16.675582039169967,
+        "p95": 16.966610099188983
+      },
+      "segmentation_inference_ms": {
+        "p50": 6.827248493209481,
+        "p95": 7.010634243488312
+      },
+      "observation_ms": {
+        "p50": 35.18378752050921,
+        "p95": 35.853666259208694
+      },
+      "geometry_ms": {
+        "p50": 3.1531595159322023,
+        "p95": 3.278376121306792
+      },
+      "knn_filter_ms": {
+        "p50": 0.02204749034717679,
+        "p95": 0.028145103715360165
+      }
+    }
+  ]
+}

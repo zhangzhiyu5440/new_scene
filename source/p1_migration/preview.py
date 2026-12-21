@@ -254,6 +254,8 @@ def preview_collected(args, scene, tool_urdf=None, worker_future=None):
 
 
 def main():
+    from inspect import signature
+
     from isaaclab.app import AppLauncher
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -363,10 +365,13 @@ def main():
                     sys.stdout.flush()
                     sys.stderr.flush()
                     os._exit(1)
-                args.app.close(wait_for_replicator=False, skip_cleanup=False)
+                args.app.close(wait_for_replicator=False)
             raise
         else:
-            args.app.close(wait_for_replicator=False, skip_cleanup=True)
+            close_options = {"wait_for_replicator": False}
+            if "skip_cleanup" in signature(args.app.close).parameters:
+                close_options["skip_cleanup"] = True
+            args.app.close(**close_options)
         return
     supplied = None
     if not args.robot_only:

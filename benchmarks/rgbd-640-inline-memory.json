@@ -1,0 +1,698 @@
+{
+  "device": "NVIDIA GeForce RTX 5060",
+  "masks_model": "YOLOE-26m FP16",
+  "imgsz": 640,
+  "warmups": 5,
+  "measured_requests": 30,
+  "workflow": "same MuJoCo frame on disk, PNG/NPZ mask IPC and normal output files",
+  "gpu_mask_reductions": true,
+  "mask_ipc_tmpfs": false,
+  "inline_yolo": true,
+  "memory_output": true,
+  "runs": [
+    {
+      "mode": "gpu_geometry_x_native_filter_512",
+      "geometry": "gpu",
+      "filter": "native",
+      "candidate_count": 512,
+      "associated_parcel": 5,
+      "max_point_difference_m": 0.0,
+      "selected_mask_sha256": "5f84e6e7e685ac6fb9afedaacaf9d16ed5c959a37c8ed1cba5df5b5ccffc1f7e",
+      "accepted_pixels_sha256": "2333e848b19a13ecce14c618dcbfb0fa62c54af9995d985c3cb574b9154ad724",
+      "stats_ms": {
+        "wall_ms": {
+          "p50": 50.47011555870995,
+          "p95": 52.0297140639741
+        },
+        "model_ms": {
+          "p50": 12.807435530703515,
+          "p95": 12.829632207285613
+        },
+        "segmentation_ipc_ms": {
+          "p50": 17.13091996498406,
+          "p95": 17.80006799963303
+        },
+        "segmentation_inference_ms": {
+          "p50": 6.943214510101825,
+          "p95": 7.274406217038631
+        },
+        "observation_ms": {
+          "p50": 36.41472302842885,
+          "p95": 37.952938431408256
+        },
+        "geometry_ms": {
+          "p50": 3.233329451177269,
+          "p95": 3.584644664078951
+        },
+        "knn_filter_ms": {
+          "p50": 0.023155997041612864,
+          "p95": 0.030369742307811972
+        }
+      },
+      "frames": [
+        {
+          "wall_ms": 49.91024103946984,
+          "model_ms": 12.799082091078162,
+          "segmentation_ipc_ms": 16.70267793815583,
+          "segmentation_inference_ms": 6.700046011246741,
+          "observation_ms": 35.96074297092855,
+          "geometry_ms": 3.0769440345466137,
+          "knn_filter_ms": 0.02262310590595007,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 51.926861982792616,
+          "model_ms": 12.832446955144405,
+          "segmentation_ipc_ms": 16.914444975554943,
+          "segmentation_inference_ms": 6.903110072016716,
+          "observation_ms": 37.70236996933818,
+          "geometry_ms": 3.1750339549034834,
+          "knn_filter_ms": 0.029044924303889275,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.84307701326907,
+          "model_ms": 12.803658959455788,
+          "segmentation_ipc_ms": 17.61598896700889,
+          "segmentation_inference_ms": 7.4769980274140835,
+          "observation_ms": 36.83813801035285,
+          "geometry_ms": 3.435963997617364,
+          "knn_filter_ms": 0.02511800266802311,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.22022197954357,
+          "model_ms": 12.808186002075672,
+          "segmentation_ipc_ms": 16.750492970459163,
+          "segmentation_inference_ms": 6.844793097116053,
+          "observation_ms": 36.216740030795336,
+          "geometry_ms": 3.1746039167046547,
+          "knn_filter_ms": 0.02218899317085743,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 51.40678398311138,
+          "model_ms": 12.82339496538043,
+          "segmentation_ipc_ms": 17.287013004533947,
+          "segmentation_inference_ms": 6.947246962226927,
+          "observation_ms": 37.30351198464632,
+          "geometry_ms": 3.3689900301396847,
+          "knn_filter_ms": 0.025633955374360085,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 48.85981499683112,
+          "model_ms": 12.809266918338835,
+          "segmentation_ipc_ms": 16.73662499524653,
+          "segmentation_inference_ms": 6.811569910496473,
+          "observation_ms": 34.884377964772284,
+          "geometry_ms": 3.138476051390171,
+          "knn_filter_ms": 0.02544000744819641,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.850676954723895,
+          "model_ms": 12.802575016394258,
+          "segmentation_ipc_ms": 17.88556796964258,
+          "segmentation_inference_ms": 7.231322000734508,
+          "observation_ms": 36.918233963660896,
+          "geometry_ms": 3.3552900422364473,
+          "knn_filter_ms": 0.022856052964925766,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.575196044519544,
+          "model_ms": 12.81552598811686,
+          "segmentation_ipc_ms": 17.113150912337005,
+          "segmentation_inference_ms": 6.887297029606998,
+          "observation_ms": 36.42715304158628,
+          "geometry_ms": 3.315397072583437,
+          "knn_filter_ms": 0.024260953068733215,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.99296499975026,
+          "model_ms": 12.784848106093705,
+          "segmentation_ipc_ms": 17.695568036288023,
+          "segmentation_inference_ms": 7.053394918330014,
+          "observation_ms": 37.049181992188096,
+          "geometry_ms": 3.616447909735143,
+          "knn_filter_ms": 0.023346045054495335,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.991816049441695,
+          "model_ms": 12.77941802982241,
+          "segmentation_ipc_ms": 17.38226891029626,
+          "segmentation_inference_ms": 6.90374500118196,
+          "observation_ms": 35.99450190085918,
+          "geometry_ms": 3.195706056430936,
+          "knn_filter_ms": 0.02270098775625229,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.83384201861918,
+          "model_ms": 12.817421928048134,
+          "segmentation_ipc_ms": 17.39717402961105,
+          "segmentation_inference_ms": 7.019628072157502,
+          "observation_ms": 36.81699302978814,
+          "geometry_ms": 3.417841042391956,
+          "knn_filter_ms": 0.02388900611549616,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.365035072900355,
+          "model_ms": 12.792635010555387,
+          "segmentation_ipc_ms": 17.2220979584381,
+          "segmentation_inference_ms": 7.070079096592963,
+          "observation_ms": 36.402293015271425,
+          "geometry_ms": 3.249027067795396,
+          "knn_filter_ms": 0.023667002096772194,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.71156902704388,
+          "model_ms": 12.802170938812196,
+          "segmentation_ipc_ms": 17.610447946935892,
+          "segmentation_inference_ms": 7.067425991408527,
+          "observation_ms": 36.76083101890981,
+          "geometry_ms": 3.1993049196898937,
+          "knn_filter_ms": 0.02625095658004284,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 51.385995000600815,
+          "model_ms": 12.81662902329117,
+          "segmentation_ipc_ms": 17.049090936779976,
+          "segmentation_inference_ms": 6.896013976074755,
+          "observation_ms": 37.27563808206469,
+          "geometry_ms": 3.159303916618228,
+          "knn_filter_ms": 0.03092095721513033,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 52.048078970983624,
+          "model_ms": 12.855348992161453,
+          "segmentation_ipc_ms": 17.524989088997245,
+          "segmentation_inference_ms": 7.1551629807800055,
+          "observation_ms": 37.93357405811548,
+          "geometry_ms": 3.5457740304991603,
+          "knn_filter_ms": 0.026521971449255943,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 52.00726806651801,
+          "model_ms": 12.826191959902644,
+          "segmentation_ipc_ms": 17.42241799365729,
+          "segmentation_inference_ms": 7.165262009948492,
+          "observation_ms": 37.96878200955689,
+          "geometry_ms": 3.2881450606510043,
+          "knn_filter_ms": 0.022848951630294323,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.25261903554201,
+          "model_ms": 12.798908050172031,
+          "segmentation_ipc_ms": 16.919426969252527,
+          "segmentation_inference_ms": 6.92102697212249,
+          "observation_ms": 35.33681610133499,
+          "geometry_ms": 3.2629258930683136,
+          "knn_filter_ms": 0.022965949028730392,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.07725297380239,
+          "model_ms": 12.80163589399308,
+          "segmentation_ipc_ms": 17.148689017631114,
+          "segmentation_inference_ms": 7.164060953073204,
+          "observation_ms": 35.12925701215863,
+          "geometry_ms": 3.0912120128050447,
+          "knn_filter_ms": 0.02403405960649252,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.23055798280984,
+          "model_ms": 12.800086988136172,
+          "segmentation_ipc_ms": 16.7196539696306,
+          "segmentation_inference_ms": 6.75709405913949,
+          "observation_ms": 35.33815999981016,
+          "geometry_ms": 3.158746985718608,
+          "knn_filter_ms": 0.02158700954169035,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.492659978568554,
+          "model_ms": 12.78604008257389,
+          "segmentation_ipc_ms": 17.18920504208654,
+          "segmentation_inference_ms": 6.939182057976723,
+          "observation_ms": 35.56839795783162,
+          "geometry_ms": 3.2015630276873708,
+          "knn_filter_ms": 0.01599790994077921,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.0170979173854,
+          "model_ms": 12.767512002028525,
+          "segmentation_ipc_ms": 16.696021077223122,
+          "segmentation_inference_ms": 6.727696978487074,
+          "observation_ms": 35.16361198853701,
+          "geometry_ms": 3.2282149186357856,
+          "knn_filter_ms": 0.018517952412366867,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 48.97864896338433,
+          "model_ms": 12.792660971172154,
+          "segmentation_ipc_ms": 17.070935922674835,
+          "segmentation_inference_ms": 7.21887603867799,
+          "observation_ms": 35.068741999566555,
+          "geometry_ms": 3.1598430359736085,
+          "knn_filter_ms": 0.02005300484597683,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.19620289001614,
+          "model_ms": 12.810116983018816,
+          "segmentation_ipc_ms": 16.7176709510386,
+          "segmentation_inference_ms": 6.89106690697372,
+          "observation_ms": 35.21371993701905,
+          "geometry_ms": 3.238443983718753,
+          "knn_filter_ms": 0.02597598358988762,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.1471150200814,
+          "model_ms": 12.815700029022992,
+          "segmentation_ipc_ms": 17.471297993324697,
+          "segmentation_inference_ms": 7.137460052035749,
+          "observation_ms": 36.16739297285676,
+          "geometry_ms": 3.2840979984030128,
+          "knn_filter_ms": 0.022555934265255928,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.22155202459544,
+          "model_ms": 12.806685059331357,
+          "segmentation_ipc_ms": 16.701041953638196,
+          "segmentation_inference_ms": 6.843862007372081,
+          "observation_ms": 36.318571073934436,
+          "geometry_ms": 3.140849992632866,
+          "knn_filter_ms": 0.018658931367099285,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 49.535264959558845,
+          "model_ms": 12.823323020711541,
+          "segmentation_ipc_ms": 17.061106977052987,
+          "segmentation_inference_ms": 7.10182695183903,
+          "observation_ms": 35.545964958146214,
+          "geometry_ms": 3.1138809863477945,
+          "knn_filter_ms": 0.020681065507233143,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 52.86966299172491,
+          "model_ms": 12.824494042433798,
+          "segmentation_ipc_ms": 18.179712002165616,
+          "segmentation_inference_ms": 7.309656939469278,
+          "observation_ms": 38.69514097459614,
+          "geometry_ms": 3.359452006407082,
+          "knn_filter_ms": 0.02969603519886732,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.81348097883165,
+          "model_ms": 12.803564895875752,
+          "segmentation_ipc_ms": 17.504211980849504,
+          "segmentation_inference_ms": 6.930962088517845,
+          "observation_ms": 36.751077976077795,
+          "geometry_ms": 3.6259200423955917,
+          "knn_filter_ms": 0.02142402809113264,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.73551996611059,
+          "model_ms": 12.808611034415662,
+          "segmentation_ipc_ms": 16.899546957574785,
+          "segmentation_inference_ms": 7.011068053543568,
+          "observation_ms": 36.68233403004706,
+          "geometry_ms": 3.2054379116743803,
+          "knn_filter_ms": 0.021224957890808582,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 50.63150997739285,
+          "model_ms": 12.82352302223444,
+          "segmentation_ipc_ms": 16.929005971178412,
+          "segmentation_inference_ms": 6.898858933709562,
+          "observation_ms": 36.61094105336815,
+          "geometry_ms": 3.3975800033658743,
+          "knn_filter_ms": 0.03994104918092489,
+          "model_input_points": 9394
+        }
+      ]
+    },
+    {
+      "mode": "gpu_geometry_x_native_filter_150",
+      "geometry": "gpu",
+      "filter": "native",
+      "candidate_count": 150,
+      "associated_parcel": 5,
+      "max_point_difference_m": 0.0,
+      "selected_mask_sha256": "5f84e6e7e685ac6fb9afedaacaf9d16ed5c959a37c8ed1cba5df5b5ccffc1f7e",
+      "accepted_pixels_sha256": "2333e848b19a13ecce14c618dcbfb0fa62c54af9995d985c3cb574b9154ad724",
+      "stats_ms": {
+        "wall_ms": {
+          "p50": 43.27680746791884,
+          "p95": 44.005699740955606
+        },
+        "model_ms": {
+          "p50": 7.041854492854327,
+          "p95": 7.063648686744273
+        },
+        "segmentation_ipc_ms": {
+          "p50": 16.675582039169967,
+          "p95": 16.966610099188983
+        },
+        "segmentation_inference_ms": {
+          "p50": 6.827248493209481,
+          "p95": 7.010634243488312
+        },
+        "observation_ms": {
+          "p50": 35.18378752050921,
+          "p95": 35.853666259208694
+        },
+        "geometry_ms": {
+          "p50": 3.1531595159322023,
+          "p95": 3.278376121306792
+        },
+        "knn_filter_ms": {
+          "p50": 0.02204749034717679,
+          "p95": 0.028145103715360165
+        }
+      },
+      "frames": [
+        {
+          "wall_ms": 43.14017901197076,
+          "model_ms": 7.06292106769979,
+          "segmentation_ipc_ms": 16.71864208765328,
+          "segmentation_inference_ms": 6.681398022919893,
+          "observation_ms": 35.00127198640257,
+          "geometry_ms": 3.550338908098638,
+          "knn_filter_ms": 0.02716202288866043,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.829724960029125,
+          "model_ms": 7.04851106274873,
+          "segmentation_ipc_ms": 16.684453934431076,
+          "segmentation_inference_ms": 6.666298024356365,
+          "observation_ms": 34.79249798692763,
+          "geometry_ms": 3.1388900242745876,
+          "knn_filter_ms": 0.023756991140544415,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.008972075767815,
+          "model_ms": 7.040942087769508,
+          "segmentation_ipc_ms": 16.541281016543508,
+          "segmentation_inference_ms": 6.7023750161752105,
+          "observation_ms": 34.95351504534483,
+          "geometry_ms": 3.1461860053241253,
+          "knn_filter_ms": 0.021880026906728745,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.29258296638727,
+          "model_ms": 7.053900044411421,
+          "segmentation_ipc_ms": 16.733137075789273,
+          "segmentation_inference_ms": 6.906719994731247,
+          "observation_ms": 35.17104801721871,
+          "geometry_ms": 3.0847250018268824,
+          "knn_filter_ms": 0.02538796979933977,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.184892972931266,
+          "model_ms": 7.013357011601329,
+          "segmentation_ipc_ms": 16.4425119291991,
+          "segmentation_inference_ms": 6.6552640637382865,
+          "observation_ms": 35.16653703991324,
+          "geometry_ms": 3.0698709888383746,
+          "knn_filter_ms": 0.020641018636524677,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.8712050197646,
+          "model_ms": 7.032747031189501,
+          "segmentation_ipc_ms": 16.54815091751516,
+          "segmentation_inference_ms": 6.753073073923588,
+          "observation_ms": 34.84299301635474,
+          "geometry_ms": 3.0514670070260763,
+          "knn_filter_ms": 0.021241954527795315,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.261031969450414,
+          "model_ms": 7.026448962278664,
+          "segmentation_ipc_ms": 16.736309975385666,
+          "segmentation_inference_ms": 6.870753946714103,
+          "observation_ms": 35.19652702379972,
+          "geometry_ms": 3.119683009572327,
+          "knn_filter_ms": 0.01791398972272873,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.563699000515044,
+          "model_ms": 7.033797912299633,
+          "segmentation_ipc_ms": 16.549854073673487,
+          "segmentation_inference_ms": 6.670150905847549,
+          "observation_ms": 35.53882904816419,
+          "geometry_ms": 3.20477900095284,
+          "knn_filter_ms": 0.021427986212074757,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 45.5405079992488,
+          "model_ms": 7.0370519533753395,
+          "segmentation_ipc_ms": 16.89248310867697,
+          "segmentation_inference_ms": 6.9856379413977265,
+          "observation_ms": 37.42428601253778,
+          "geometry_ms": 3.1242709374055266,
+          "knn_filter_ms": 0.02167699858546257,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.92921400722116,
+          "model_ms": 7.064244011417031,
+          "segmentation_ipc_ms": 17.193650011904538,
+          "segmentation_inference_ms": 7.012238958850503,
+          "observation_ms": 35.75982805341482,
+          "geometry_ms": 3.13484703656286,
+          "knn_filter_ms": 0.028150971047580242,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.75770397018641,
+          "model_ms": 7.060082978568971,
+          "segmentation_ipc_ms": 16.648172051645815,
+          "segmentation_inference_ms": 6.847267970442772,
+          "observation_ms": 35.63459194265306,
+          "geometry_ms": 3.259932971559465,
+          "knn_filter_ms": 0.024790060706436634,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.43656706623733,
+          "model_ms": 7.044207071885467,
+          "segmentation_ipc_ms": 16.988773946650326,
+          "segmentation_inference_ms": 6.975008989684284,
+          "observation_ms": 35.42116703465581,
+          "geometry_ms": 3.201398067176342,
+          "knn_filter_ms": 0.020626001060009003,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.29340404365212,
+          "model_ms": 7.022390025667846,
+          "segmentation_ipc_ms": 16.84468099847436,
+          "segmentation_inference_ms": 6.983538041822612,
+          "observation_ms": 35.254055983386934,
+          "geometry_ms": 3.0804190319031477,
+          "knn_filter_ms": 0.01809897366911173,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.15873607993126,
+          "model_ms": 7.043943973258138,
+          "segmentation_ipc_ms": 16.837332979775965,
+          "segmentation_inference_ms": 6.917049060575664,
+          "observation_ms": 34.83965201303363,
+          "geometry_ms": 3.157253027893603,
+          "knn_filter_ms": 0.021634972654283047,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.66498603485525,
+          "model_ms": 7.031884044408798,
+          "segmentation_ipc_ms": 16.939520952291787,
+          "segmentation_inference_ms": 7.0086729247123,
+          "observation_ms": 35.5410740012303,
+          "geometry_ms": 3.0634549912065268,
+          "knn_filter_ms": 0.022314023226499557,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.52448997087777,
+          "model_ms": 7.022748002782464,
+          "segmentation_ipc_ms": 16.613294021226466,
+          "segmentation_inference_ms": 6.712476955726743,
+          "observation_ms": 35.511986003257334,
+          "geometry_ms": 3.1563040101900697,
+          "knn_filter_ms": 0.024529057554900646,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.05130604188889,
+          "model_ms": 7.0455699460580945,
+          "segmentation_ipc_ms": 16.531128087081015,
+          "segmentation_inference_ms": 6.681482074782252,
+          "observation_ms": 34.96004198677838,
+          "geometry_ms": 3.1622430542483926,
+          "knn_filter_ms": 0.026293913833796978,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.81220294069499,
+          "model_ms": 7.045608013868332,
+          "segmentation_ipc_ms": 16.653596074320376,
+          "segmentation_inference_ms": 6.830240017734468,
+          "observation_ms": 34.74155208095908,
+          "geometry_ms": 3.1527159735560417,
+          "knn_filter_ms": 0.022214953787624836,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.96169592998922,
+          "model_ms": 7.044594967737794,
+          "segmentation_ipc_ms": 16.559964045882225,
+          "segmentation_inference_ms": 6.73682801425457,
+          "observation_ms": 34.928612993098795,
+          "geometry_ms": 3.1620870577171445,
+          "knn_filter_ms": 0.019907020032405853,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.09894097968936,
+          "model_ms": 7.038341020233929,
+          "segmentation_ipc_ms": 16.905690892599523,
+          "segmentation_inference_ms": 6.994875962845981,
+          "observation_ms": 35.00924992840737,
+          "geometry_ms": 3.0628989916294813,
+          "knn_filter_ms": 0.02096302341669798,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 44.068278977647424,
+          "model_ms": 7.06168997567147,
+          "segmentation_ipc_ms": 16.49123104289174,
+          "segmentation_inference_ms": 6.691636983305216,
+          "observation_ms": 35.930442973040044,
+          "geometry_ms": 3.0785580165684223,
+          "knn_filter_ms": 0.02850499004125595,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.722956044599414,
+          "model_ms": 7.024141028523445,
+          "segmentation_ipc_ms": 16.42002002336085,
+          "segmentation_inference_ms": 6.642472930252552,
+          "observation_ms": 34.70599802676588,
+          "geometry_ms": 3.165620961226523,
+          "knn_filter_ms": 0.02278492320328951,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.184811947867274,
+          "model_ms": 7.042766897939146,
+          "segmentation_ipc_ms": 16.851461958140135,
+          "segmentation_inference_ms": 7.016832008957863,
+          "observation_ms": 35.06898693740368,
+          "geometry_ms": 3.1899709720164537,
+          "knn_filter_ms": 0.021414016373455524,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.67866204120219,
+          "model_ms": 7.007839041762054,
+          "segmentation_ipc_ms": 16.69823203701526,
+          "segmentation_inference_ms": 6.865350995212793,
+          "observation_ms": 35.65729002002627,
+          "geometry_ms": 3.153603058308363,
+          "knn_filter_ms": 0.028137932531535625,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.426800053566694,
+          "model_ms": 7.028316962532699,
+          "segmentation_ipc_ms": 16.812824993394315,
+          "segmentation_inference_ms": 6.910313037224114,
+          "observation_ms": 35.41055403184146,
+          "geometry_ms": 3.064480028115213,
+          "knn_filter_ms": 0.02356304321438074,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.69274596683681,
+          "model_ms": 7.040410069748759,
+          "segmentation_ipc_ms": 16.67446200735867,
+          "segmentation_inference_ms": 6.8242569686844945,
+          "observation_ms": 35.56677105370909,
+          "geometry_ms": 3.0745879048481584,
+          "knn_filter_ms": 0.025845016352832317,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.56240201741457,
+          "model_ms": 7.044641999527812,
+          "segmentation_ipc_ms": 16.47744094952941,
+          "segmentation_inference_ms": 6.63333700504154,
+          "observation_ms": 35.46834795270115,
+          "geometry_ms": 3.286518040113151,
+          "knn_filter_ms": 0.02176396083086729,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.82983404118568,
+          "model_ms": 7.060072966851294,
+          "segmentation_ipc_ms": 16.468096058815718,
+          "segmentation_inference_ms": 6.667489069513977,
+          "observation_ms": 34.7683469299227,
+          "geometry_ms": 3.1598430359736085,
+          "knn_filter_ms": 0.021367915906012058,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 43.431531987152994,
+          "model_ms": 7.065204088576138,
+          "segmentation_ipc_ms": 16.676702070981264,
+          "segmentation_inference_ms": 6.86112605035305,
+          "observation_ms": 35.35270306747407,
+          "geometry_ms": 3.184424014762044,
+          "knn_filter_ms": 0.021270010620355606,
+          "model_input_points": 9394
+        },
+        {
+          "wall_ms": 42.476169066503644,
+          "model_ms": 7.0336079224944115,
+          "segmentation_ipc_ms": 16.522340942174196,
+          "segmentation_inference_ms": 6.585732917301357,
+          "observation_ms": 34.36115605290979,
+          "geometry_ms": 3.2684248872101307,
+          "knn_filter_ms": 0.02402300015091896,
+          "model_input_points": 9394
+        }
+      ]
+    }
+  ]
+}

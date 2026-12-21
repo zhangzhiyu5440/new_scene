@@ -1584,7 +1584,7 @@ class PiperTaskRuntime:
                 perception_empty = any(
                     marker in error.lower()
                     for marker in (
-                        "sam3 produced no accepted masks",
+                        "produced no accepted masks",
                         "no depth points inside the robot workspace",
                     )
                 )

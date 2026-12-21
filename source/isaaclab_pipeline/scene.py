@@ -481,7 +481,7 @@ def convert_parcel_assets(
         raise ValueError('User scale must not alter the held-out benchmark variant protocol')
     import isaaclab.sim as sim_utils
     from isaaclab.sim.converters import MeshConverter, MeshConverterCfg
-    from pxr import Usd, UsdGeom
+    from pxr import Sdf, Usd, UsdGeom
 
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -539,39 +539,60 @@ def convert_parcel_assets(
                 if not destination.is_file() or destination.stat().st_size != texture.stat().st_size:
                     shutil.copy2(texture, destination)
         mass = float(np.clip(np.prod(dimensions) * 180.0, 0.15, 2.5))
-        converter = MeshConverter(
-            MeshConverterCfg(
-                asset_path=str(conversion_obj_path.absolute()),
-                usd_dir=str(output_dir.resolve()),
-                usd_file_name=output_name,
-                force_usd_conversion=False,
-                make_instanceable=False,
-                translation=tuple(-center_m),
-                scale=tuple(float(value) * 0.001 for value in dimension_scale),
-                mass_props=sim_utils.MassPropertiesCfg(mass=mass),
-                rigid_props=sim_utils.RigidBodyPropertiesCfg(
-                    disable_gravity=False,
-                    solver_position_iteration_count=16,
-                    solver_velocity_iteration_count=2,
-                    max_depenetration_velocity=2.0,
-                ),
-                collision_props=sim_utils.CollisionPropertiesCfg(
-                    contact_offset=0.003,
-                    rest_offset=0.0,
-                ),
-                mesh_collision_props=sim_utils.ConvexDecompositionPropertiesCfg(
-                    max_convex_hulls=16,
-                    hull_vertex_limit=64,
-                    min_thickness=0.001,
-                ),
-            )
+        usd_path = output_dir / output_name
+        # Older Isaac Lab installs lack the current decomposition config.
+        # The deployment already ships the cooked native parcel meshes.
+        use_packaged_usd = (
+            not hasattr(sim_utils, "ConvexDecompositionPropertiesCfg")
+            and variant_spec is None and np.all(dimension_scale == 1.0)
+            and usd_path.is_file()
         )
-        usd_path = Path(converter.usd_path)
+        if not use_packaged_usd:
+            converter = MeshConverter(
+                MeshConverterCfg(
+                    asset_path=str(conversion_obj_path.absolute()),
+                    usd_dir=str(output_dir.resolve()),
+                    usd_file_name=output_name,
+                    force_usd_conversion=False,
+                    make_instanceable=False,
+                    translation=tuple(-center_m),
+                    scale=tuple(float(value) * 0.001 for value in dimension_scale),
+                    mass_props=sim_utils.MassPropertiesCfg(mass=mass),
+                    rigid_props=sim_utils.RigidBodyPropertiesCfg(
+                        disable_gravity=False,
+                        solver_position_iteration_count=16,
+                        solver_velocity_iteration_count=2,
+                        max_depenetration_velocity=2.0,
+                    ),
+                    collision_props=sim_utils.CollisionPropertiesCfg(
+                        contact_offset=0.003,
+                        rest_offset=0.0,
+                    ),
+                    mesh_collision_props=sim_utils.ConvexDecompositionPropertiesCfg(
+                        max_convex_hulls=16,
+                        hull_vertex_limit=64,
+                        min_thickness=0.001,
+                    ),
+                )
+            )
+            usd_path = Path(converter.usd_path)
         if not usd_path.is_file():
             raise RuntimeError(f"mesh conversion did not produce {usd_path}")
         stage = Usd.Stage.Open(str(usd_path))
         if stage is None or not stage.GetDefaultPrim().IsValid():
             raise RuntimeError(f"could not inspect converted USD dimensions: {usd_path}")
+        if use_packaged_usd:
+            for prim in stage.Traverse():
+                for attribute in prim.GetAttributes():
+                    if attribute.GetTypeName() != Sdf.ValueTypeNames.Asset:
+                        continue
+                    value = attribute.Get()
+                    if value and Path(value.path).is_absolute():
+                        texture = texture_dir / Path(value.path).name
+                        if texture.is_file():
+                            attribute.Set(Sdf.AssetPath(f"./textures/{texture.name}"))
+            if stage.GetRootLayer().dirty:
+                stage.GetRootLayer().Save()
         bounds = UsdGeom.BBoxCache(
             Usd.TimeCode.Default(),
             [UsdGeom.Tokens.default_, UsdGeom.Tokens.render, UsdGeom.Tokens.proxy],

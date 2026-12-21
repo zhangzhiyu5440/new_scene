@@ -133,7 +133,7 @@ class GraspPerception:
             object_points.append(points_camera[selected]);indices.append(i)
             heights.append(float(np.quantile(points_robot[selected,2],.95)))
         if not indices:
-            raise ValueError('SAM3 produced no valid parcel point cloud; no GT or suction fallback')
+            raise ValueError(f'{self.sam.backend} produced no valid parcel point cloud; no GT or suction fallback')
         sam_scores=np.asarray(instances['scores'],dtype=float).reshape(-1)
         if sam_scores.shape!=(len(masks),):
             raise ValueError('SAM confidence does not match instance masks')
@@ -253,7 +253,8 @@ class GraspPerception:
                 f'instance_{index}':points for index,points in enumerate(inputs)})
         else:np.save(out/'graspgen_input_points_camera_m.npy',np.stack(inputs) if all_instances else inputs[0],allow_pickle=False)
         cv2.imwrite(str(out/'target_mask.png'),masks[target_mask_index].astype(np.uint8)*255)
-        metadata=dict(model='GraspGen/robotiq_2f_140',source='RGB-D + SAM3 only',
+        metadata=dict(model='GraspGen/robotiq_2f_140',source=f'RGB-D + {self.sam.backend.upper()} only',
+            segmentation_backend=self.sam.backend,
             model_input_points=budget if input_mode in ('budget-batch','official-filtered-batch') else None,
             model_training_point_budget=budget,model_input_points_per_instance=[len(points) for points in inputs],
             model_input_instance_ranks=ranks,model_input_mode=input_mode,model_input_preprocessing=input_timings,

@@ -33,8 +33,8 @@ def profiled_call(environment_flag,path,function,*args):
         write_json(path,dict(total_s=stats.total_tt,functions=sorted(rows,key=lambda row:-row['cumulative_s'])[:80]))
 
 
-EMPTY_PERCEPTION_MARKERS=('sam3 produced no accepted masks','no depth points inside the robot workspace',
-    'sam3 produced no valid parcel point cloud')
+EMPTY_PERCEPTION_MARKERS=('produced no accepted masks','no depth points inside the robot workspace',
+    'produced no valid parcel point cloud')
 
 
 def is_empty_perception_error(error):

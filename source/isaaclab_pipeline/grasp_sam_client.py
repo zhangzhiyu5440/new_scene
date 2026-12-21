@@ -1,4 +1,4 @@
-"""Persistent SAM3 JSONL bridge, retaining the suction pipeline's lean IPC."""
+"""Persistent segmentation JSONL bridge, retaining the suction pipeline's lean IPC."""
 import json
 import os
 from pathlib import Path
@@ -10,14 +10,24 @@ import time
 import numpy as np
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
 class SamClient:
     def __init__(self):
         env=os.environ.copy();env['SAM3_OUTPUT_MODE']='lean'
-        self.process=subprocess.Popen([
-            os.environ.get('SAM3_PYTHON','/data1/conda_envs/sam3_trt/bin/python'),
-            os.environ.get('SAM3_WORKER_SCRIPT','/data1/Diffusion_Suction/train/tools/aaaa/sam3_trt_worker.py'),
-            '--checkpoint',os.environ.get('SAM3_CHECKPOINT','/data1/dataengine/Sam_Model/sam3.pt'),
-            '--device','cuda','--confidence-threshold','0.2'],
+        self.backend = env.get('GRASP_SEGMENTATION_BACKEND', 'sam3')
+        if self.backend == 'yoloe26':
+            command = [env['YOLOE26_PYTHON'], str(REPO_ROOT / 'yoloe26/worker.py')]
+        elif self.backend == 'sam3':
+            command = [
+                os.environ.get('SAM3_PYTHON','/data1/conda_envs/sam3_trt/bin/python'),
+                os.environ.get('SAM3_WORKER_SCRIPT','/data1/Diffusion_Suction/train/tools/aaaa/sam3_trt_worker.py'),
+                '--checkpoint',os.environ.get('SAM3_CHECKPOINT','/data1/dataengine/Sam_Model/sam3.pt'),
+                '--device','cuda','--confidence-threshold','0.2']
+        else:
+            raise ValueError(f'Unknown segmentation backend: {self.backend}')
+        self.process = subprocess.Popen(command,
             env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
         self.messages=queue.Queue()
         def pump():
@@ -37,12 +47,13 @@ class SamClient:
     def receive(self, timeout):
         result=self.messages.get(timeout=timeout)
         if result is None:
-            raise RuntimeError(f'SAM3 exited: {self.process.poll()}')
+            raise RuntimeError(f'{self.backend} worker exited: {self.process.poll()}')
         return result
 
     def segment(self, request):
         started=time.perf_counter()
-        with tempfile.TemporaryDirectory(prefix='grasp-sam-',dir='/dev/shm') as td:
+        temp_root = '/dev/shm' if self.backend == 'sam3' else None
+        with tempfile.TemporaryDirectory(prefix='grasp-seg-', dir=temp_root) as td:
             message=dict(id=request['id'],rgb=str(Path(request['rgb']).resolve()),
                 out_dir=td,prompts=request.get('sam_prompts',['package','box','parcel','object']))
             self.process.stdin.write(json.dumps(message)+'\n');self.process.stdin.flush()

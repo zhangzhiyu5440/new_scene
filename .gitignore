@@ -11,3 +11,15 @@ source/{your_cache_dir}/
 
 # 本地环境配置
 local.env
+
+# YOLOE-26 checkpoints
+yoloe26/*.pt
+
+# Deployment-local environments, settings and simulation outputs
+/.venvs/
+/.ultralytics/
+/runs/
+
+# Local experiment dependencies and generated binaries
+/experiments/GraspGenX/
+/experiments/*.so

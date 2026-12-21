@@ -1,0 +1,593 @@
+{
+  "scope": "CPU-only replay of a saved MuJoCo RGB-D frame and decoded YOLOE-26 masks; no segmentation IPC, GPU inference or output files",
+  "repeats_per_variant": 12,
+  "masks": 13,
+  "supported_mask_indices": 9,
+  "fixtures": 42,
+  "robot_boxes": 20,
+  "identical_ranked_masks_geometry_and_grasp_input": true,
+  "p50_ms": {
+    "current": {
+      "projection": 11.762,
+      "static_obb": 271.524,
+      "robot_obb": 105.218,
+      "mask_dedup": 5.961,
+      "observation_cpu_total": 478.93,
+      "geometry_until_mask": 439.793,
+      "outlier_filter": 134.469,
+      "sample_2048": 3.652,
+      "cpu_total_through_sampling": 617.059
+    },
+    "broadphase_only": {
+      "projection": 11.663,
+      "static_obb": 185.222,
+      "robot_obb": 5.697,
+      "mask_dedup": 5.866,
+      "observation_cpu_total": 294.643,
+      "geometry_until_mask": 254.531,
+      "outlier_filter": 135.184,
+      "sample_2048": 3.634,
+      "cpu_total_through_sampling": 433.638
+    },
+    "tight_boxes": {
+      "projection": 11.573,
+      "static_obb": 27.414,
+      "robot_obb": 5.619,
+      "mask_dedup": 6.007,
+      "observation_cpu_total": 136.996,
+      "geometry_until_mask": 97.556,
+      "outlier_filter": 134.76,
+      "sample_2048": 3.652,
+      "cpu_total_through_sampling": 275.316
+    },
+    "tight_boxes_and_four_filter_workers": {
+      "projection": 11.763,
+      "static_obb": 27.741,
+      "robot_obb": 5.603,
+      "mask_dedup": 5.861,
+      "observation_cpu_total": 138.008,
+      "geometry_until_mask": 98.296,
+      "outlier_filter": 51.589,
+      "sample_2048": 3.543,
+      "cpu_total_through_sampling": 192.185
+    }
+  },
+  "raw_ms": {
+    "current": [
+      {
+        "projection": 11.738946079276502,
+        "static_obb": 267.91837404016405,
+        "robot_obb": 104.8966939561069,
+        "mask_dedup": 5.994922015815973,
+        "observation_cpu_total": 474.90682208444923,
+        "geometry_until_mask": 434.74818498361856,
+        "outlier_filter": 133.03378003183752,
+        "sample_2048": 3.680524998344481,
+        "cpu_total_through_sampling": 611.6439889883623
+      },
+      {
+        "projection": 11.838215054012835,
+        "static_obb": 271.2276390520856,
+        "robot_obb": 107.86535404622555,
+        "mask_dedup": 6.256645079702139,
+        "observation_cpu_total": 484.27103203721344,
+        "geometry_until_mask": 443.7793369870633,
+        "outlier_filter": 134.6164420247078,
+        "sample_2048": 3.6547230556607246,
+        "cpu_total_through_sampling": 622.5627360399812
+      },
+      {
+        "projection": 12.461327016353607,
+        "static_obb": 270.1124780578539,
+        "robot_obb": 104.40931795164943,
+        "mask_dedup": 5.998241947963834,
+        "observation_cpu_total": 478.4757500747219,
+        "geometry_until_mask": 439.3361600814387,
+        "outlier_filter": 134.43874404765666,
+        "sample_2048": 3.606316982768476,
+        "cpu_total_through_sampling": 616.5397880831733
+      },
+      {
+        "projection": 11.293892981484532,
+        "static_obb": 272.4140329519287,
+        "robot_obb": 105.44704005587846,
+        "mask_dedup": 6.755023030564189,
+        "observation_cpu_total": 481.54951503966004,
+        "geometry_until_mask": 441.41977094113827,
+        "outlier_filter": 137.44932995177805,
+        "sample_2048": 3.6480530397966504,
+        "cpu_total_through_sampling": 622.6673650089651
+      },
+      {
+        "projection": 12.081681983545423,
+        "static_obb": 269.72296298481524,
+        "robot_obb": 103.99000300094485,
+        "mask_dedup": 6.05084199924022,
+        "observation_cpu_total": 476.24215902760625,
+        "geometry_until_mask": 437.1956759132445,
+        "outlier_filter": 134.72845300566405,
+        "sample_2048": 3.6568030482158065,
+        "cpu_total_through_sampling": 614.6506760269403
+      },
+      {
+        "projection": 11.904553975909948,
+        "static_obb": 271.8202380929142,
+        "robot_obb": 105.4296309594065,
+        "mask_dedup": 5.520177073776722,
+        "observation_cpu_total": 480.86968099232763,
+        "geometry_until_mask": 442.1112210256979,
+        "outlier_filter": 135.09843905922025,
+        "sample_2048": 3.645501914434135,
+        "cpu_total_through_sampling": 619.633627939038
+      },
+      {
+        "projection": 11.65917597245425,
+        "static_obb": 269.79077502619475,
+        "robot_obb": 105.23922205902636,
+        "mask_dedup": 5.89349796064198,
+        "observation_cpu_total": 479.10071699880064,
+        "geometry_until_mask": 439.48991503566504,
+        "outlier_filter": 134.26118402276188,
+        "sample_2048": 3.6408690502867103,
+        "cpu_total_through_sampling": 617.0236520702019
+      },
+      {
+        "projection": 11.784714995883405,
+        "static_obb": 272.82008004840463,
+        "robot_obb": 105.1965580554679,
+        "mask_dedup": 5.693232989870012,
+        "observation_cpu_total": 482.79932991135865,
+        "geometry_until_mask": 442.8637030068785,
+        "outlier_filter": 132.25944503210485,
+        "sample_2048": 4.1144429706037045,
+        "cpu_total_through_sampling": 619.1952679073438
+      },
+      {
+        "projection": 12.414988013915718,
+        "static_obb": 279.07597192097455,
+        "robot_obb": 105.68358399905264,
+        "mask_dedup": 5.926679004915059,
+        "observation_cpu_total": 490.85198692046106,
+        "geometry_until_mask": 450.2034919569269,
+        "outlier_filter": 134.49951203074306,
+        "sample_2048": 3.636233974248171,
+        "cpu_total_through_sampling": 629.0086609078571
+      },
+      {
+        "projection": 10.786536033265293,
+        "static_obb": 270.60507400892675,
+        "robot_obb": 105.09585705585778,
+        "mask_dedup": 5.901611060835421,
+        "observation_cpu_total": 478.44456403981894,
+        "geometry_until_mask": 439.5246560452506,
+        "outlier_filter": 134.03389998711646,
+        "sample_2048": 3.6786029813811183,
+        "cpu_total_through_sampling": 616.177087998949
+      },
+      {
+        "projection": 11.622786987572908,
+        "static_obb": 272.2218909766525,
+        "robot_obb": 104.41284696571529,
+        "mask_dedup": 5.669545964337885,
+        "observation_cpu_total": 478.7003619130701,
+        "geometry_until_mask": 440.06055302452296,
+        "outlier_filter": 129.56094299443066,
+        "sample_2048": 3.650000086054206,
+        "cpu_total_through_sampling": 611.9314329698682
+      },
+      {
+        "projection": 10.812863940373063,
+        "static_obb": 271.897851023823,
+        "robot_obb": 106.12664395011961,
+        "mask_dedup": 6.61729509010911,
+        "observation_cpu_total": 478.75892103184015,
+        "geometry_until_mask": 439.2506469739601,
+        "outlier_filter": 134.65097395237535,
+        "sample_2048": 3.6651979899033904,
+        "cpu_total_through_sampling": 617.0948380604386
+      }
+    ],
+    "broadphase_only": [
+      {
+        "projection": 12.22970592789352,
+        "static_obb": 186.96189706679434,
+        "robot_obb": 5.912491003982723,
+        "mask_dedup": 6.622257060371339,
+        "observation_cpu_total": 303.2257779268548,
+        "geometry_until_mask": 260.62471605837345,
+        "outlier_filter": 135.4312530020252,
+        "sample_2048": 3.6046269815415144,
+        "cpu_total_through_sampling": 442.2825149958953
+      },
+      {
+        "projection": 11.420255061239004,
+        "static_obb": 186.88139703590423,
+        "robot_obb": 5.266170017421246,
+        "mask_dedup": 5.716625018976629,
+        "observation_cpu_total": 297.15141793712974,
+        "geometry_until_mask": 257.2779569309205,
+        "outlier_filter": 134.8109650425613,
+        "sample_2048": 3.6507369950413704,
+        "cpu_total_through_sampling": 435.6351440073922
+      },
+      {
+        "projection": 11.640897952020168,
+        "static_obb": 187.08052393049002,
+        "robot_obb": 5.4041610565036535,
+        "mask_dedup": 5.9369339141994715,
+        "observation_cpu_total": 297.86407202482224,
+        "geometry_until_mask": 258.9472969993949,
+        "outlier_filter": 134.44617902860045,
+        "sample_2048": 3.6432238994166255,
+        "cpu_total_through_sampling": 435.97277905792
+      },
+      {
+        "projection": 11.685922043398023,
+        "static_obb": 189.36541001312435,
+        "robot_obb": 6.181675009429455,
+        "mask_dedup": 6.230873055756092,
+        "observation_cpu_total": 301.38969409745187,
+        "geometry_until_mask": 261.7534389719367,
+        "outlier_filter": 133.3502969937399,
+        "sample_2048": 3.6012360360473394,
+        "cpu_total_through_sampling": 438.3591440273449
+      },
+      {
+        "projection": 11.486349976621568,
+        "static_obb": 182.29497806169093,
+        "robot_obb": 5.644239019602537,
+        "mask_dedup": 5.9098099591210485,
+        "observation_cpu_total": 291.83366999495775,
+        "geometry_until_mask": 252.81192502006888,
+        "outlier_filter": 135.18360501620919,
+        "sample_2048": 3.6888159811496735,
+        "cpu_total_through_sampling": 430.7275640312582
+      },
+      {
+        "projection": 12.036000960506499,
+        "static_obb": 183.36718797218055,
+        "robot_obb": 5.841145990416408,
+        "mask_dedup": 5.821664002723992,
+        "observation_cpu_total": 291.4180390071124,
+        "geometry_until_mask": 252.9299579327926,
+        "outlier_filter": 135.28782792855054,
+        "sample_2048": 3.633889020420611,
+        "cpu_total_through_sampling": 430.3586280439049
+      },
+      {
+        "projection": 11.82722591329366,
+        "static_obb": 184.09615801647305,
+        "robot_obb": 5.863322992809117,
+        "mask_dedup": 5.690281977877021,
+        "observation_cpu_total": 292.5922650611028,
+        "geometry_until_mask": 253.37188900448382,
+        "outlier_filter": 135.45711210463196,
+        "sample_2048": 3.6700270138680935,
+        "cpu_total_through_sampling": 431.7405290203169
+      },
+      {
+        "projection": 12.080474058166146,
+        "static_obb": 184.9633000092581,
+        "robot_obb": 6.250495905987918,
+        "mask_dedup": 6.6693759290501475,
+        "observation_cpu_total": 296.6927960515022,
+        "geometry_until_mask": 255.49361295998096,
+        "outlier_filter": 135.22288599051535,
+        "sample_2048": 3.5989960888400674,
+        "cpu_total_through_sampling": 435.5357460444793
+      },
+      {
+        "projection": 11.992115993052721,
+        "static_obb": 185.48051500692964,
+        "robot_obb": 5.537378019653261,
+        "mask_dedup": 5.594669026322663,
+        "observation_cpu_total": 292.20774909481406,
+        "geometry_until_mask": 253.5675800172612,
+        "outlier_filter": 128.91650304663926,
+        "sample_2048": 3.663139999844134,
+        "cpu_total_through_sampling": 424.8065010178834
+      },
+      {
+        "projection": 11.498225037939847,
+        "static_obb": 180.09094800800085,
+        "robot_obb": 5.749098025262356,
+        "mask_dedup": 6.594709004275501,
+        "observation_cpu_total": 288.9438020065427,
+        "geometry_until_mask": 249.59358701016754,
+        "outlier_filter": 135.18504099920392,
+        "sample_2048": 3.6236000014469028,
+        "cpu_total_through_sampling": 427.77248402126133
+      },
+      {
+        "projection": 11.235416983254254,
+        "static_obb": 183.2904990296811,
+        "robot_obb": 5.477007944136858,
+        "mask_dedup": 5.389973055571318,
+        "observation_cpu_total": 288.78668905235827,
+        "geometry_until_mask": 249.70529205165803,
+        "outlier_filter": 135.3550279745832,
+        "sample_2048": 3.608516068197787,
+        "cpu_total_through_sampling": 427.76919598691165
+      },
+      {
+        "projection": 11.2596940016374,
+        "static_obb": 197.9849529452622,
+        "robot_obb": 5.640737013891339,
+        "mask_dedup": 5.7703310158103704,
+        "observation_cpu_total": 309.50585391838104,
+        "geometry_until_mask": 269.0238159848377,
+        "outlier_filter": 132.53543502651155,
+        "sample_2048": 3.6339120706543326,
+        "cpu_total_through_sampling": 445.6962939584628
+      }
+    ],
+    "tight_boxes": [
+      {
+        "projection": 13.224121066741645,
+        "static_obb": 28.291007969528437,
+        "robot_obb": 5.7501590345054865,
+        "mask_dedup": 6.031808094121516,
+        "observation_cpu_total": 138.64695990923792,
+        "geometry_until_mask": 99.43975799251348,
+        "outlier_filter": 136.04738796129823,
+        "sample_2048": 3.689324017614126,
+        "cpu_total_through_sampling": 278.4060509875417
+      },
+      {
+        "projection": 11.058559990487993,
+        "static_obb": 28.23426597751677,
+        "robot_obb": 5.561248050071299,
+        "mask_dedup": 5.948153091594577,
+        "observation_cpu_total": 137.4806409003213,
+        "geometry_until_mask": 98.24891504831612,
+        "outlier_filter": 134.48578503448516,
+        "sample_2048": 3.6869619507342577,
+        "cpu_total_through_sampling": 275.6767449900508
+      },
+      {
+        "projection": 11.569182039238513,
+        "static_obb": 26.52389998547733,
+        "robot_obb": 6.158508011139929,
+        "mask_dedup": 5.523724015802145,
+        "observation_cpu_total": 137.5773890176788,
+        "geometry_until_mask": 98.35194202605635,
+        "outlier_filter": 135.70909900590777,
+        "sample_2048": 3.6094319075345993,
+        "cpu_total_through_sampling": 276.91430097911507
+      },
+      {
+        "projection": 11.60049403551966,
+        "static_obb": 26.46698197349906,
+        "robot_obb": 6.178549956530333,
+        "mask_dedup": 5.93346799723804,
+        "observation_cpu_total": 136.0207929974422,
+        "geometry_until_mask": 96.73694707453251,
+        "outlier_filter": 135.09857200551778,
+        "sample_2048": 3.642703057266772,
+        "cpu_total_through_sampling": 274.77999997790903
+      },
+      {
+        "projection": 11.575962998904288,
+        "static_obb": 26.759968954138458,
+        "robot_obb": 5.515111028216779,
+        "mask_dedup": 6.449015927501023,
+        "observation_cpu_total": 137.8011089982465,
+        "geometry_until_mask": 97.23959094844759,
+        "outlier_filter": 133.642915985547,
+        "sample_2048": 3.6628779489547014,
+        "cpu_total_through_sampling": 275.1263319514692
+      },
+      {
+        "projection": 11.551596922799945,
+        "static_obb": 28.29937299247831,
+        "robot_obb": 5.65144803840667,
+        "mask_dedup": 6.160740042105317,
+        "observation_cpu_total": 134.50677506625652,
+        "geometry_until_mask": 95.22050700616091,
+        "outlier_filter": 132.77111598290503,
+        "sample_2048": 3.6282760556787252,
+        "cpu_total_through_sampling": 270.9252070635557
+      },
+      {
+        "projection": 11.751613928936422,
+        "static_obb": 29.47026607580483,
+        "robot_obb": 5.365118035115302,
+        "mask_dedup": 6.246901932172477,
+        "observation_cpu_total": 138.1423770217225,
+        "geometry_until_mask": 98.45278202556074,
+        "outlier_filter": 136.02095702663064,
+        "sample_2048": 3.6208570236340165,
+        "cpu_total_through_sampling": 277.80383196659386
+      },
+      {
+        "projection": 12.57615489885211,
+        "static_obb": 27.937324019148946,
+        "robot_obb": 5.5699850199744105,
+        "mask_dedup": 6.307293893769383,
+        "observation_cpu_total": 137.10233895108104,
+        "geometry_until_mask": 97.93431800790131,
+        "outlier_filter": 130.22548996377736,
+        "sample_2048": 3.7105530500411987,
+        "cpu_total_through_sampling": 271.06161799747497
+      },
+      {
+        "projection": 11.737184948287904,
+        "static_obb": 26.040037046186626,
+        "robot_obb": 6.182687007822096,
+        "mask_dedup": 5.982325994409621,
+        "observation_cpu_total": 136.83093001600355,
+        "geometry_until_mask": 97.87242696620524,
+        "outlier_filter": 135.0337970070541,
+        "sample_2048": 3.6202690098434687,
+        "cpu_total_through_sampling": 275.50517302006483
+      },
+      {
+        "projection": 11.561526102013886,
+        "static_obb": 26.61349601112306,
+        "robot_obb": 5.506420042365789,
+        "mask_dedup": 5.725302034988999,
+        "observation_cpu_total": 135.53964893799275,
+        "geometry_until_mask": 96.39087389223278,
+        "outlier_filter": 132.9333820613101,
+        "sample_2048": 3.6460390547290444,
+        "cpu_total_through_sampling": 272.1385679906234
+      },
+      {
+        "projection": 11.025170097127557,
+        "static_obb": 27.80071704182774,
+        "robot_obb": 5.59863296803087,
+        "mask_dedup": 6.5626660361886024,
+        "observation_cpu_total": 136.89064094796777,
+        "geometry_until_mask": 97.22279198467731,
+        "outlier_filter": 129.372047027573,
+        "sample_2048": 3.6582060856744647,
+        "cpu_total_through_sampling": 269.9408680200577
+      },
+      {
+        "projection": 11.16976491175592,
+        "static_obb": 27.026702999137342,
+        "robot_obb": 5.640218034386635,
+        "mask_dedup": 5.4180530132725835,
+        "observation_cpu_total": 135.9018279472366,
+        "geometry_until_mask": 96.85645601712167,
+        "outlier_filter": 135.9437849605456,
+        "sample_2048": 3.700807923451066,
+        "cpu_total_through_sampling": 275.56621190160513
+      }
+    ],
+    "tight_boxes_and_four_filter_workers": [
+      {
+        "projection": 11.748728924430907,
+        "static_obb": 26.95371792651713,
+        "robot_obb": 5.415681982412934,
+        "mask_dedup": 5.477605038322508,
+        "observation_cpu_total": 135.96789096482098,
+        "geometry_until_mask": 97.14821900706738,
+        "outlier_filter": 52.44304798543453,
+        "sample_2048": 3.814831026829779,
+        "cpu_total_through_sampling": 192.24991602823138
+      },
+      {
+        "projection": 11.75224396865815,
+        "static_obb": 27.943783905357122,
+        "robot_obb": 6.049173069186509,
+        "mask_dedup": 6.0155929531902075,
+        "observation_cpu_total": 138.04711308330297,
+        "geometry_until_mask": 98.28420600388199,
+        "outlier_filter": 55.0447249552235,
+        "sample_2048": 4.460719996131957,
+        "cpu_total_through_sampling": 197.58722104597837
+      },
+      {
+        "projection": 11.925918981432915,
+        "static_obb": 26.98025805875659,
+        "robot_obb": 5.690854042768478,
+        "mask_dedup": 5.718527943827212,
+        "observation_cpu_total": 135.43758704327047,
+        "geometry_until_mask": 96.74207400530577,
+        "outlier_filter": 54.60062506608665,
+        "sample_2048": 3.6757650086656213,
+        "cpu_total_through_sampling": 193.73433105647564
+      },
+      {
+        "projection": 11.547915986739099,
+        "static_obb": 30.495875049382448,
+        "robot_obb": 5.418910062871873,
+        "mask_dedup": 5.830777110531926,
+        "observation_cpu_total": 138.85958399623632,
+        "geometry_until_mask": 99.90694804582745,
+        "outlier_filter": 48.59545500949025,
+        "sample_2048": 3.377833985723555,
+        "cpu_total_through_sampling": 190.85238699335605
+      },
+      {
+        "projection": 11.985316989012063,
+        "static_obb": 30.148123973049223,
+        "robot_obb": 6.029287003912032,
+        "mask_dedup": 6.416104966774583,
+        "observation_cpu_total": 140.2618420543149,
+        "geometry_until_mask": 100.38699698634446,
+        "outlier_filter": 51.737052970565856,
+        "sample_2048": 3.7675900384783745,
+        "cpu_total_through_sampling": 195.7885769661516
+      },
+      {
+        "projection": 12.047918979078531,
+        "static_obb": 27.20346301794052,
+        "robot_obb": 5.560308927670121,
+        "mask_dedup": 5.890983040444553,
+        "observation_cpu_total": 134.03732900042087,
+        "geometry_until_mask": 95.47703294083476,
+        "outlier_filter": 53.00002300646156,
+        "sample_2048": 4.511106992140412,
+        "cpu_total_through_sampling": 191.56914798077196
+      },
+      {
+        "projection": 11.121186893433332,
+        "static_obb": 26.80545498151332,
+        "robot_obb": 6.3403029926121235,
+        "mask_dedup": 5.54075394757092,
+        "observation_cpu_total": 137.96859805006534,
+        "geometry_until_mask": 99.25572609063238,
+        "outlier_filter": 50.10347499046475,
+        "sample_2048": 3.326397039927542,
+        "cpu_total_through_sampling": 191.41823006793857
+      },
+      {
+        "projection": 11.774396058171988,
+        "static_obb": 28.765176073648036,
+        "robot_obb": 6.046392023563385,
+        "mask_dedup": 5.71330904494971,
+        "observation_cpu_total": 139.4350710324943,
+        "geometry_until_mask": 99.16118998080492,
+        "outlier_filter": 52.923634997569025,
+        "sample_2048": 3.493272000923753,
+        "cpu_total_through_sampling": 195.87161601521075
+      },
+      {
+        "projection": 11.923104990273714,
+        "static_obb": 27.629861957393587,
+        "robot_obb": 5.4308290127664804,
+        "mask_dedup": 5.906698061153293,
+        "observation_cpu_total": 137.27341394405812,
+        "geometry_until_mask": 98.13958604354411,
+        "outlier_filter": 50.113455043174326,
+        "sample_2048": 3.592299995943904,
+        "cpu_total_through_sampling": 190.99834898952395
+      },
+      {
+        "projection": 11.885414947755635,
+        "static_obb": 29.16835097130388,
+        "robot_obb": 5.622730008326471,
+        "mask_dedup": 6.2966360710561275,
+        "observation_cpu_total": 138.91449407674372,
+        "geometry_until_mask": 99.46887800469995,
+        "outlier_filter": 50.05635099951178,
+        "sample_2048": 3.3714509336277843,
+        "cpu_total_through_sampling": 192.36226100474596
+      },
+      {
+        "projection": 10.748462053015828,
+        "static_obb": 25.76532296370715,
+        "robot_obb": 5.584119004197419,
+        "mask_dedup": 6.077756057493389,
+        "observation_cpu_total": 133.14142799936235,
+        "geometry_until_mask": 93.76293595414609,
+        "outlier_filter": 51.440299954265356,
+        "sample_2048": 3.3513859380036592,
+        "cpu_total_through_sampling": 187.95085093006492
+      },
+      {
+        "projection": 11.411449988372624,
+        "static_obb": 27.851211023516953,
+        "robot_obb": 5.403454997576773,
+        "mask_dedup": 5.5639599449932575,
+        "observation_cpu_total": 138.4357629576698,
+        "geometry_until_mask": 98.30751700792462,
+        "outlier_filter": 50.2737860661,
+        "sample_2048": 3.389667021110654,
+        "cpu_total_through_sampling": 192.11997603997588
+      }
+    ]
+  }
+}
